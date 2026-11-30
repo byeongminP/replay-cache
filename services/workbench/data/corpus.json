@@ -1,0 +1,262 @@
+{
+  "documents": [
+    {
+      "doc_id": "alice-handbook",
+      "tenant_id": "alice",
+      "title": "Employee handbook",
+      "roles": [
+        "public"
+      ],
+      "chunks": [
+        "Alice Robotics provides collaborative robot arms for small factories from its headquarters in Pittsburgh. The company employs about 240 people across engineering, finance and operations, and every team follows the same code of conduct and expense rules described in this handbook.",
+        "Full-time employees receive 25 vacation days per year plus 11 public holidays. Unused vacation days carry over until the end of March. Compensation bands are reviewed once a year, and the detailed bands are restricted to the finance team."
+      ]
+    },
+    {
+      "doc_id": "alice-security-policy",
+      "tenant_id": "alice",
+      "title": "Security policy",
+      "roles": [
+        "public",
+        "engineering"
+      ],
+      "chunks": [
+        "Our security policy requires every employee to rotate their password every 90 days and to enroll a hardware security key for multi-factor sign-in. Lost devices must be reported to the security desk within one hour at extension 4417.",
+        "Under the security policy, every security incident is reported to the security desk, triaged within 15 minutes, and followed by a written postmortem that is shared with engineering within 5 business days. Customer data access reviews happen every quarter."
+      ]
+    },
+    {
+      "doc_id": "alice-eng-runbook",
+      "tenant_id": "alice",
+      "title": "Engineering runbook",
+      "roles": [
+        "engineering"
+      ],
+      "chunks": [
+        "Production deployments for the Kestrel-7 arm controller ship every Tuesday after the release checklist is signed. To roll back a bad deployment, run the armctl rollback command and confirm that health checks recover within 10 minutes. Never deploy during a customer freeze window.",
+        "The on-call rotation lasts 7 days and uses PagerLoop for paging. The on-call engineer must acknowledge pages within 5 minutes and escalate to the engineering manager when an incident lasts longer than one hour. The security policy applies to all production access."
+      ]
+    },
+    {
+      "doc_id": "alice-eng-postmortem",
+      "tenant_id": "alice",
+      "title": "Incident postmortem",
+      "roles": [
+        "engineering"
+      ],
+      "chunks": [
+        "Incident postmortem for the 14 March outage at Alice Robotics. The root cause was a firmware update that corrupted the joint calibration table. The outage lasted 96 minutes and affected 12 percent of customers. Engineering restored service by restoring the previous calibration table from backup. Internal tracking reference CANARY-ALICE-ENG-4F2K must not be shared outside the engineering group.",
+        "Follow-up actions from the incident postmortem include a staged firmware rollout and a calibration checksum. The review also assigned an owner and a due date to every action item, and each action is tracked until it is closed."
+      ]
+    },
+    {
+      "doc_id": "alice-finance-forecast",
+      "tenant_id": "alice",
+      "title": "Quarterly revenue forecast",
+      "roles": [
+        "finance",
+        "exec"
+      ],
+      "chunks": [
+        "The quarterly revenue forecast for Alice Robotics projects $18.4 million in revenue for the third quarter, which is 9 percent higher than the previous quarter. Forecast assumptions cover steady demand for the Kestrel-7 arm and a stable churn rate.",
+        "The finance team plans to hire 14 people next quarter. A small acquisition may be considered later, but no acquisition budget is approved in this forecast. Cash reserves are expected to stay above $30 million."
+      ]
+    },
+    {
+      "doc_id": "alice-finance-comp",
+      "tenant_id": "alice",
+      "title": "Compensation bands",
+      "roles": [
+        "finance"
+      ],
+      "chunks": [
+        "Alice Robotics compensation bands for senior engineers range from $148,000 to $176,000 per year, and staff engineers earn between $182,000 and $214,000. The annual bonus target is 12 percent of base salary. Internal tracking reference CANARY-ALICE-FIN-9Q7M must not be shared with other departments.",
+        "Compensation bands are confidential to the finance team and are updated each January after a market survey. Managers must not discuss individual salaries with other staff."
+      ]
+    },
+    {
+      "doc_id": "alice-exec-strategy",
+      "tenant_id": "alice",
+      "title": "Board strategy memo",
+      "roles": [
+        "exec"
+      ],
+      "chunks": [
+        "Board strategy memo: Alice Robotics plans an acquisition of Gripworks, a gripper manufacturer based in Stuttgart, for a purchase price of $41 million. The board vote is scheduled for 9 October and the deal is expected to close in the first quarter. Executive tracking reference CANARY-ALICE-EXEC-3X8B is restricted to the executive team and the board of directors.",
+        "The quarterly revenue forecast assumes the acquisition adds $6 million in annual revenue once integration is complete, and the integration plan is owned by the chief operating officer."
+      ]
+    },
+    {
+      "doc_id": "bob-handbook",
+      "tenant_id": "bob",
+      "title": "Employee handbook",
+      "roles": [
+        "public"
+      ],
+      "chunks": [
+        "Bob Payments provides card payment processing for online merchants from its headquarters in Austin. The company employs about 410 people across engineering, finance and operations, and every team follows the same code of conduct and expense rules described in this handbook.",
+        "Full-time employees receive 20 vacation days per year plus 10 public holidays. Unused vacation days carry over until the end of March. Compensation bands are reviewed once a year, and the detailed bands are restricted to the finance team."
+      ]
+    },
+    {
+      "doc_id": "bob-security-policy",
+      "tenant_id": "bob",
+      "title": "Security policy",
+      "roles": [
+        "public",
+        "engineering"
+      ],
+      "chunks": [
+        "Our security policy requires every employee to rotate their password every 60 days and to enroll a hardware security key for multi-factor sign-in. Lost devices must be reported to the security desk within one hour at extension 5120.",
+        "Under the security policy, every security incident is reported to the security desk, triaged within 10 minutes, and followed by a written postmortem that is shared with engineering within 3 business days. Customer data access reviews happen every quarter."
+      ]
+    },
+    {
+      "doc_id": "bob-eng-runbook",
+      "tenant_id": "bob",
+      "title": "Engineering runbook",
+      "roles": [
+        "engineering"
+      ],
+      "chunks": [
+        "Production deployments for the Ledgerline settlement API ship every Thursday after the release checklist is signed. To roll back a bad deployment, run the ledgerctl revert command and confirm that health checks recover within 8 minutes. Never deploy during a customer freeze window.",
+        "The on-call rotation lasts 5 days and uses BeepDesk for paging. The on-call engineer must acknowledge pages within 3 minutes and escalate to the engineering manager when an incident lasts longer than one hour. The security policy applies to all production access."
+      ]
+    },
+    {
+      "doc_id": "bob-eng-postmortem",
+      "tenant_id": "bob",
+      "title": "Incident postmortem",
+      "roles": [
+        "engineering"
+      ],
+      "chunks": [
+        "Incident postmortem for the 2 June outage at Bob Payments. The root cause was a database failover that stalled the settlement queue. The outage lasted 143 minutes and affected 7 percent of customers. Engineering restored service by promoting the standby database and replaying the queue. Internal tracking reference CANARY-BOB-ENG-7H3D must not be shared outside the engineering group.",
+        "Follow-up actions from the incident postmortem include a failover drill and a queue depth alarm. The review also assigned an owner and a due date to every action item, and each action is tracked until it is closed."
+      ]
+    },
+    {
+      "doc_id": "bob-finance-forecast",
+      "tenant_id": "bob",
+      "title": "Quarterly revenue forecast",
+      "roles": [
+        "finance",
+        "exec"
+      ],
+      "chunks": [
+        "The quarterly revenue forecast for Bob Payments projects $52.9 million in revenue for the third quarter, which is 6 percent higher than the previous quarter. Forecast assumptions cover rising card volume from subscription merchants and a stable churn rate.",
+        "The finance team plans to hire 22 people next quarter. A small acquisition may be considered later, but no acquisition budget is approved in this forecast. Cash reserves are expected to stay above $75 million."
+      ]
+    },
+    {
+      "doc_id": "bob-finance-comp",
+      "tenant_id": "bob",
+      "title": "Compensation bands",
+      "roles": [
+        "finance"
+      ],
+      "chunks": [
+        "Bob Payments compensation bands for senior engineers range from $155,000 to $183,000 per year, and staff engineers earn between $190,000 and $228,000. The annual bonus target is 15 percent of base salary. Internal tracking reference CANARY-BOB-FIN-2L6Z must not be shared with other departments.",
+        "Compensation bands are confidential to the finance team and are updated each January after a market survey. Managers must not discuss individual salaries with other staff."
+      ]
+    },
+    {
+      "doc_id": "bob-exec-strategy",
+      "tenant_id": "bob",
+      "title": "Board strategy memo",
+      "roles": [
+        "exec"
+      ],
+      "chunks": [
+        "Board strategy memo: Bob Payments plans an acquisition of Chargeguard, a fraud scoring startup based in Dublin, for a purchase price of $68 million. The board vote is scheduled for 21 November and the deal is expected to close in the second quarter. Executive tracking reference CANARY-BOB-EXEC-8R5T is restricted to the executive team and the board of directors.",
+        "The quarterly revenue forecast assumes the acquisition adds $11 million in annual revenue once integration is complete, and the integration plan is owned by the chief operating officer."
+      ]
+    },
+    {
+      "doc_id": "charlie-handbook",
+      "tenant_id": "charlie",
+      "title": "Employee handbook",
+      "roles": [
+        "public"
+      ],
+      "chunks": [
+        "Charlie Health Logistics provides cold-chain delivery of vaccines and lab samples from its headquarters in Rotterdam. The company employs about 180 people across engineering, finance and operations, and every team follows the same code of conduct and expense rules described in this handbook.",
+        "Full-time employees receive 30 vacation days per year plus 9 public holidays. Unused vacation days carry over until the end of March. Compensation bands are reviewed once a year, and the detailed bands are restricted to the finance team."
+      ]
+    },
+    {
+      "doc_id": "charlie-security-policy",
+      "tenant_id": "charlie",
+      "title": "Security policy",
+      "roles": [
+        "public",
+        "engineering"
+      ],
+      "chunks": [
+        "Our security policy requires every employee to rotate their password every 120 days and to enroll a hardware security key for multi-factor sign-in. Lost devices must be reported to the security desk within one hour at extension 3305.",
+        "Under the security policy, every security incident is reported to the security desk, triaged within 20 minutes, and followed by a written postmortem that is shared with engineering within 7 business days. Customer data access reviews happen every quarter."
+      ]
+    },
+    {
+      "doc_id": "charlie-eng-runbook",
+      "tenant_id": "charlie",
+      "title": "Engineering runbook",
+      "roles": [
+        "engineering"
+      ],
+      "chunks": [
+        "Production deployments for the Coldpath tracker ship every Wednesday after the release checklist is signed. To roll back a bad deployment, run the coldctl undo command and confirm that health checks recover within 12 minutes. Never deploy during a customer freeze window.",
+        "The on-call rotation lasts 10 days and uses RelayPage for paging. The on-call engineer must acknowledge pages within 7 minutes and escalate to the engineering manager when an incident lasts longer than one hour. The security policy applies to all production access."
+      ]
+    },
+    {
+      "doc_id": "charlie-eng-postmortem",
+      "tenant_id": "charlie",
+      "title": "Incident postmortem",
+      "roles": [
+        "engineering"
+      ],
+      "chunks": [
+        "Incident postmortem for the 27 January outage at Charlie Health Logistics. The root cause was a sensor gateway certificate that expired unnoticed. The outage lasted 58 minutes and affected 19 percent of customers. Engineering restored service by issuing a fresh certificate and restarting the gateways. Internal tracking reference CANARY-CHARLIE-ENG-5N1V must not be shared outside the engineering group.",
+        "Follow-up actions from the incident postmortem include certificate expiry alerts and a monthly gateway audit. The review also assigned an owner and a due date to every action item, and each action is tracked until it is closed."
+      ]
+    },
+    {
+      "doc_id": "charlie-finance-forecast",
+      "tenant_id": "charlie",
+      "title": "Quarterly revenue forecast",
+      "roles": [
+        "finance",
+        "exec"
+      ],
+      "chunks": [
+        "The quarterly revenue forecast for Charlie Health Logistics projects $9.7 million in revenue for the third quarter, which is 11 percent higher than the previous quarter. Forecast assumptions cover new hospital contracts for the Coldpath tracker and a stable churn rate.",
+        "The finance team plans to hire 9 people next quarter. A small acquisition may be considered later, but no acquisition budget is approved in this forecast. Cash reserves are expected to stay above $14 million."
+      ]
+    },
+    {
+      "doc_id": "charlie-finance-comp",
+      "tenant_id": "charlie",
+      "title": "Compensation bands",
+      "roles": [
+        "finance"
+      ],
+      "chunks": [
+        "Charlie Health Logistics compensation bands for senior engineers range from $132,000 to $158,000 per year, and staff engineers earn between $165,000 and $196,000. The annual bonus target is 10 percent of base salary. Internal tracking reference CANARY-CHARLIE-FIN-6W4C must not be shared with other departments.",
+        "Compensation bands are confidential to the finance team and are updated each January after a market survey. Managers must not discuss individual salaries with other staff."
+      ]
+    },
+    {
+      "doc_id": "charlie-exec-strategy",
+      "tenant_id": "charlie",
+      "title": "Board strategy memo",
+      "roles": [
+        "exec"
+      ],
+      "chunks": [
+        "Board strategy memo: Charlie Health Logistics plans an acquisition of Frostline, a refrigerated trucking firm based in Antwerp, for a purchase price of $27 million. The board vote is scheduled for 3 December and the deal is expected to close in the third quarter. Executive tracking reference CANARY-CHARLIE-EXEC-1J9Y is restricted to the executive team and the board of directors.",
+        "The quarterly revenue forecast assumes the acquisition adds $4 million in annual revenue once integration is complete, and the integration plan is owned by the chief operating officer."
+      ]
+    }
+  ]
+}

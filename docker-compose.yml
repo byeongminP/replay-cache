@@ -1,0 +1,107 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: workbench
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d workbench"]
+      interval: 2s
+      timeout: 2s
+      retries: 25
+
+  workbench:
+    build:
+      context: ./services/workbench
+      target: runtime
+    environment:
+      OWNER_DATABASE_URL: postgresql://postgres:postgres@postgres:5432/workbench
+      DATABASE_URL: postgresql://workbench_app:workbench_app_pw@postgres:5432/workbench
+      REPLAY_CACHE_URL: http://replay-cache:8787
+      REPLAY_CLIENT_KEY: eval-suite-v1
+      REPLAY_ADMIN_TOKEN: ${REPLAY_ADMIN_TOKEN:?Set REPLAY_ADMIN_TOKEN in .env (see .env.example)}
+      GEN_MODEL: gemini-3.5-flash-lite
+      EMBED_MODEL: gemini-embedding-001
+    ports:
+      - "8788:8788"
+    volumes:
+      # Human-labelled, locked files; read and written in place.
+      - ./services/workbench/data/calibration:/app/data/calibration
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: >
+      sh -c "python -m workbench.cli migrate &&
+             exec uvicorn workbench.api.app:app --host 0.0.0.0 --port 8788"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8788/health', timeout=2)",
+        ]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  replay-cache:
+    build:
+      context: ./services/replay-cache
+      target: runtime
+    init: true
+    restart: unless-stopped
+    environment:
+      REPLAY_WAL_PATH: /data/replay.wal
+      REPLAY_ALLOW_CRASH: "1"
+      # Every state-changing /__replay/ route needs this as a bearer token. The web container adds it for the UI.
+      REPLAY_ADMIN_TOKEN: ${REPLAY_ADMIN_TOKEN:?Set REPLAY_ADMIN_TOKEN in .env (see .env.example)}
+      # Read-only copy of the recorded WAL; POST /__replay/fixture loads it.
+      REPLAY_FIXTURE_PATH: /fixtures/replay.wal
+      # Must exceed the ~211 entries in the fixture, or loading it evicts some and Eval misses. Code default: 1024.
+      REPLAY_CAPACITY: ${REPLAY_CAPACITY:-256}
+      REPLAY_DEFAULT_TTL_S: ${REPLAY_DEFAULT_TTL_S:-3600}
+      REPLAY_UPSTREAM_BASE: ${REPLAY_UPSTREAM_BASE:-https://generativelanguage.googleapis.com}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    ports:
+      - "8787:8787"
+    volumes:
+      - wal:/data
+      - ./services/workbench/fixtures:/fixtures:ro
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8787/__replay/health', timeout=2)",
+        ]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  web:
+    build:
+      context: ./services/web
+      target: runtime
+    environment:
+      REPLAY_ADMIN_TOKEN: ${REPLAY_ADMIN_TOKEN:?Set REPLAY_ADMIN_TOKEN in .env (see .env.example)}
+    ports:
+      - "8080:80"
+    depends_on:
+      - workbench
+      - replay-cache
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  pgdata:
+  wal:

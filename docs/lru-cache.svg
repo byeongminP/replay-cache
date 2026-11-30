@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="479" height="358" viewBox="335 36 599 448" role="img">
+  <title>replay-cache LRU cache in front of the Gemini model</title>
+  <defs>
+    <!-- wobble the strokes and break the fill with graphite grain -->
+    <filter id="pencil" filterUnits="userSpaceOnUse" x="0" y="0" width="1100" height="600" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="wobbleNoise"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobbleNoise" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="wobbled"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="9" result="grainNoise"/>
+      <feColorMatrix in="grainNoise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.4 0 0 0 2.2" result="grainMask"/>
+      <feComposite in="wobbled" in2="grainMask" operator="in"/>
+    </filter>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#6b707a" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="shade" cx="0.35" cy="0.3" r="0.85">
+      <stop offset="0.45" stop-color="#000000"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </radialGradient>
+    <mask id="shadeMask">
+      <rect x="626" y="56" width="288" height="288" fill="url(#shade)"/>
+    </mask>
+    <clipPath id="bubbleClip">
+      <circle cx="770" cy="200" r="144"/>
+    </clipPath>
+    <linearGradient id="gUL" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ea4335"/>
+      <stop offset="1" stop-color="#fbbc04"/>
+    </linearGradient>
+    <linearGradient id="gUR" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ea4335"/>
+      <stop offset="1" stop-color="#4285f4"/>
+    </linearGradient>
+    <linearGradient id="gLR" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4285f4"/>
+      <stop offset="1" stop-color="#34a853"/>
+    </linearGradient>
+    <linearGradient id="gLL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbbc04"/>
+      <stop offset="1" stop-color="#34a853"/>
+    </linearGradient>
+    <radialGradient id="shine" cx="-26" cy="-28" r="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f3237"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1100" height="600" fill="#fbfaf6"/>
+
+  <g filter="url(#pencil)">
+    <!-- Gemini bubble (behind) -->
+    <circle cx="770" cy="200" r="144" fill="#ffffff"/>
+    <circle cx="770" cy="200" r="144" fill="url(#hatch)" clip-path="url(#bubbleClip)" mask="url(#shadeMask)" opacity="0.45"/>
+    <circle cx="770" cy="200" r="144" fill="none" stroke="#2f3237" stroke-width="1.8"/>
+    <circle cx="772" cy="197" r="143" fill="none" stroke="#2f3237" stroke-width="0.9" opacity="0.35"/>
+
+    <!-- Gemini sparkle -->
+    <g transform="translate(770 200) scale(1.35)">
+      <path id="sparkle" d="M0,-70 Q7,-7 70,0 Q7,7 0,70 Q-7,7 -70,0 Q-7,-7 0,-70 Z" fill="none"/>
+      <clipPath id="starClip"><use href="#sparkle"/></clipPath>
+      <g clip-path="url(#starClip)">
+        <rect x="-70" y="-70" width="140" height="140" fill="#7f9ef0"/>
+        <rect x="-70" y="-70" width="70" height="70" fill="url(#gUL)"/>
+        <rect x="0" y="-70" width="70" height="70" fill="url(#gUR)"/>
+        <rect x="0" y="0" width="70" height="70" fill="url(#gLR)"/>
+        <rect x="-70" y="0" width="70" height="70" fill="url(#gLL)"/>
+        <circle cx="-26" cy="-28" r="56" fill="url(#shine)"/>
+      </g>
+      <use href="#sparkle" stroke="#2f3237" stroke-width="1.1" fill="none"/>
+    </g>
+
+    <!-- LRU card (in front), tilted down-left of the sparkle -->
+    <g transform="translate(593 358) rotate(-8)">
+      <rect x="-230" y="-75" width="460" height="150" rx="10" fill="#ffffff" stroke="#2f3237" stroke-width="1.8"/>
+      <rect x="-228" y="-73" width="458" height="148" rx="10" fill="none" stroke="#2f3237" stroke-width="0.9" opacity="0.35"/>
+
+      <!-- sentinels -->
+      <rect x="-210" y="-35" width="40" height="70" rx="8" fill="#eeece6" stroke="#4a4e55" stroke-width="1.6"/>
+      <rect x="172" y="-35" width="40" height="70" rx="8" fill="#eeece6" stroke="#4a4e55" stroke-width="1.6"/>
+
+      <!-- links: next (right, top) and prev (left, bottom) -->
+      <g stroke="#2f3237" stroke-width="1.3" fill="none">
+        <line x1="-167" y1="-10" x2="-155" y2="-10" marker-end="url(#arrow)"/>
+        <line x1="-155" y1="10" x2="-167" y2="10" marker-end="url(#arrow)"/>
+        <line x1="-59" y1="-10" x2="-47" y2="-10" marker-end="url(#arrow)"/>
+        <line x1="-47" y1="10" x2="-59" y2="10" marker-end="url(#arrow)"/>
+        <line x1="49" y1="-10" x2="61" y2="-10" marker-end="url(#arrow)"/>
+        <line x1="61" y1="10" x2="49" y2="10" marker-end="url(#arrow)"/>
+        <line x1="157" y1="-10" x2="169" y2="-10" marker-end="url(#arrow)"/>
+        <line x1="169" y1="10" x2="157" y2="10" marker-end="url(#arrow)"/>
+      </g>
+
+      <!-- entries: key block (hatched), TTL bar (colored pencil) -->
+      <rect x="-152" y="-35" width="90" height="70" rx="10" fill="#ffffff" stroke="#4a4e55" stroke-width="1.6"/>
+      <rect x="-130" y="-22" width="46" height="10" rx="3" fill="url(#hatch)"/>
+      <rect x="-141" y="8" width="68" height="7" rx="3.5" fill="#dcdcd6"/>
+      <rect x="-141" y="8" width="58" height="7" rx="3.5" fill="#6aa84f"/>
+
+      <rect x="-44" y="-35" width="90" height="70" rx="10" fill="#ffffff" stroke="#4a4e55" stroke-width="1.6"/>
+      <rect x="-22" y="-22" width="46" height="10" rx="3" fill="url(#hatch)"/>
+      <rect x="-33" y="8" width="68" height="7" rx="3.5" fill="#dcdcd6"/>
+      <rect x="-33" y="8" width="37" height="7" rx="3.5" fill="#f1c232"/>
+
+      <rect x="64" y="-35" width="90" height="70" rx="10" fill="#ffffff" stroke="#4a4e55" stroke-width="1.6"/>
+      <rect x="86" y="-22" width="46" height="10" rx="3" fill="url(#hatch)"/>
+      <rect x="75" y="8" width="68" height="7" rx="3.5" fill="#dcdcd6"/>
+      <rect x="75" y="8" width="20" height="7" rx="3.5" fill="#e69138"/>
+    </g>
+  </g>
+</svg>

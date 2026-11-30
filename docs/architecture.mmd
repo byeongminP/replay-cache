@@ -1,0 +1,67 @@
+---
+config:
+  look: handDrawn
+  theme: base
+  themeVariables:
+    background: "#fbfaf6"
+    fontFamily: Helvetica, Arial, sans-serif
+    primaryColor: "#ffffff"
+    primaryBorderColor: "#2f3237"
+    primaryTextColor: "#2f3237"
+    lineColor: "#2f3237"
+    clusterBkg: "#f4f2ec"
+    clusterBorder: "#6b707a"
+    edgeLabelBackground: "#fbfaf6"
+  flowchart:
+    curve: basis
+---
+flowchart TB
+    user(["Browser"])
+    gem["Gemini API"]
+    fix[/"fixtures/replay.wal<br/>(committed)"/]
+
+    subgraph compose ["Docker Compose"]
+        web["<b>web</b> :8080<br/>nginx + static UI<br/>Scenarios · Playground · Eval"]
+
+        subgraph wb ["workbench :8788 (FastAPI)"]
+            api["api/<br/>playground · eval · probes"]
+            cli["cli.py<br/>migrate · seed · record<br/>ci · calibrate"]
+            ev["eval_harness/<br/>runner · graders · judge<br/>calibration · gate"]
+            sut["rag_sut/<br/>baseline · candidate"]
+            llm["llm/<br/>Gemini client"]
+            db["db/<br/>migrations · tenant sessions"]
+        end
+
+        subgraph rc ["replay-cache :8787 (stdlib only)"]
+            gw["gateway<br/>auto · refresh · bypass · replay"]
+            eng["engine<br/>LRU + TTL · single-flight"]
+            ctl["control plane<br/>/__replay/*"]
+        end
+
+        pg[("<b>postgres</b> :5432<br/>pgvector · row-level security<br/>3 tenants · 4 roles")]
+        wal[("WAL volume<br/>crash recovery")]
+    end
+
+    user --> web
+    web -- "/api/*" --> api
+    web -- "/v1beta/*" --> gw
+    web -- "/__replay/*" --> ctl
+
+    api --> ev
+    api --> sut
+    api -- "stampede probe" --> gw
+    cli --> ev
+    ev --> sut
+    ev -- "judge" --> llm
+    sut --> db
+    sut --> llm
+    db -- "ACL filter before ranking" --> pg
+
+    llm -- "x-replay-mode + client key" --> gw
+    gw --> eng
+    ctl --> eng
+    eng -- "append, fsync, recover" --> wal
+    eng -- "miss" --> gem
+
+    fix -. "load_fixture.sh · ci.sh" .-> wal
+    wal -. "record.sh" .-> fix
